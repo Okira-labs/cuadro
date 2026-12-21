@@ -50,6 +50,41 @@ struct SettingsPicker<Selection: Hashable, Content: View>: View {
     }
 }
 
+/// A caption that explains a setting or a group.
+struct SettingsNote: View {
+    let text: Text
+
+    init(_ key: LocalizedStringKey) {
+        text = Text(key)
+    }
+
+    init(verbatim string: String) {
+        text = Text(verbatim: string)
+    }
+
+    var body: some View {
+        text
+            .font(.system(size: 11))
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// A control with its note directly under it. The group spaces rows 12 apart, so a note
+/// left as a row of its own sits halfway to the next setting and reads as belonging to neither.
+struct SettingsRow<Control: View, Note: View>: View {
+    @ViewBuilder var control: Control
+    @ViewBuilder var note: Note
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            control
+            note
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct SettingsGroup<Content: View>: View {
     var title: String?
     @ViewBuilder var content: Content

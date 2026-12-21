@@ -26,16 +26,19 @@ struct UpdateSettingsCard: View {
             }
             if updater.isAvailable {
                 Divider()
-                Toggle("Check for updates automatically", isOn: $updater.checksAutomatically)
-                Text("Look for a new version once a day.")
-                    .font(.system(size: 11)).foregroundStyle(.secondary)
-                Toggle("Install updates automatically", isOn: $updater.installsAutomatically)
-                    .disabled(!updater.checksAutomatically)
-                Text("Download new versions in the background and install them when you quit Cuadro.")
-                    .font(.system(size: 11)).foregroundStyle(.secondary)
+                SettingsRow {
+                    Toggle("Check for updates automatically", isOn: $updater.checksAutomatically)
+                } note: {
+                    SettingsNote("Look for a new version once a day.")
+                }
+                SettingsRow {
+                    Toggle("Install updates automatically", isOn: $updater.installsAutomatically)
+                        .disabled(!updater.checksAutomatically)
+                } note: {
+                    SettingsNote("Download new versions in the background and install them when you quit Cuadro.")
+                }
             } else {
-                Text(updater.unavailableReason)
-                    .font(.system(size: 11)).foregroundStyle(.secondary)
+                SettingsNote(verbatim: updater.unavailableReason)
             }
         }
         .onAppear { updater.driver.receivedAttention() }

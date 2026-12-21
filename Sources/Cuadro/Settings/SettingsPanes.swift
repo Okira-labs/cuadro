@@ -18,11 +18,12 @@ struct GeneralSettingsPane: View {
                             LoginItem.set(enabled)
                             launchAtLogin = LoginItem.isEnabled
                         }
-                    Toggle("Show icon in the menu bar", isOn: $settings.showMenuBarIcon)
-                    if !settings.showMenuBarIcon {
-                        Text("To get back to Settings, open Cuadro again from Finder or Spotlight, or choose Settings… in the editor's \(Image(systemName: "ellipsis")) menu. Without the icon, start captures with the shortcuts you set in Shortcuts.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                    SettingsRow {
+                        Toggle("Show icon in the menu bar", isOn: $settings.showMenuBarIcon)
+                    } note: {
+                        if !settings.showMenuBarIcon {
+                            SettingsNote("To get back to Settings, open Cuadro again from Finder or Spotlight, or choose Settings… in the editor's \(Image(systemName: "ellipsis")) menu. Without the icon, start captures with the shortcuts you set in Shortcuts.")
+                        }
                     }
                     Toggle("Show in the Dock while an editor is open", isOn: $settings.showDockIconWhileEditing)
                         .onChange(of: settings.showDockIconWhileEditing) { _, _ in DockPresence.shared.update() }
@@ -78,19 +79,18 @@ struct CaptureSettingsPane: View {
                         Text("\(seconds) seconds").tag(seconds)
                     }
                 }
-                Toggle("Convert colors to sRGB", isOn: $settings.convertToSRGB)
-                Text("Keeps hex values consistent across displays. Off keeps the display's own color profile.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                SettingsRow {
+                    Toggle("Convert colors to sRGB", isOn: $settings.convertToSRGB)
+                } note: {
+                    SettingsNote("Keeps hex values consistent across displays. Off keeps the display's own color profile.")
+                }
             }
             SettingsGroup("Screen recording") {
                 Toggle("Show the pointer", isOn: $settings.recordPointer)
                 Toggle("Highlight clicks", isOn: $settings.recordClicks)
                 Toggle("Record system audio", isOn: $settings.recordSystemAudio)
                 Toggle("Count down 3 seconds before recording", isOn: $settings.recordCountdown)
-                Text("Each recording starts with system audio and the camera as set here and the microphone off, or on with Record Screen with Microphone; the buttons next to Record switch them for that recording. The \(Image(systemName: "ellipsis")) menu there changes the other settings here. Recordings are saved as MP4 next to your screenshots, copied to the clipboard and shown in Finder.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                SettingsNote("Each recording starts with system audio and the camera as set here and the microphone off, or on with Record Screen with Microphone; the buttons next to Record switch them for that recording. The \(Image(systemName: "ellipsis")) menu there changes the other settings here. Recordings are saved as MP4 next to your screenshots, copied to the clipboard and shown in Finder.")
             }
             SettingsGroup("Camera") {
                 Toggle("Start recordings with the camera on", isOn: $settings.recordCamera)
@@ -105,9 +105,7 @@ struct CaptureSettingsPane: View {
                     }
                 }
                 Toggle("Mirror the camera", isOn: $settings.mirrorCamera)
-                Text("The bubble sits in the recording area and the movie shows it. Drag it to move it; it stays in that corner for the next recording.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                SettingsNote("The bubble sits in the recording area and the movie shows it. Drag it to move it; it stays in that corner for the next recording.")
             }
             SettingsGroup("Color picker") {
                 SettingsPicker("Copy colors as", selection: $settings.colorFormat) {
@@ -215,10 +213,11 @@ struct OutputSettingsPane: View {
                 }
             }
             SettingsGroup("Retina") {
-                Toggle("Downscale Retina screenshots to 1x", isOn: $settings.downscaleRetina)
-                Text("Copies and files get half the pixels, matching what you saw on screen in points.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                SettingsRow {
+                    Toggle("Downscale Retina screenshots to 1x", isOn: $settings.downscaleRetina)
+                } note: {
+                    SettingsNote("Copies and files get half the pixels, matching what you saw on screen in points.")
+                }
             }
         }
     }
@@ -250,9 +249,8 @@ struct ShortcutsSettingsPane: View {
                     }
                 }
             }
-            Text("Shortcuts work in every app. Add Control to a capture shortcut, or hold Control as you finish a selection, to copy the screenshot without opening anything. macOS keeps ⇧⌘3, ⇧⌘4 and ⇧⌘5 unless you turn them off in System Settings > Keyboard > Keyboard Shortcuts > Screenshots.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            SettingsNote("Shortcuts work in every app. Add Control to a capture shortcut, or hold Control as you finish a selection, to copy the screenshot without opening anything. macOS keeps ⇧⌘3, ⇧⌘4 and ⇧⌘5 unless you turn them off in System Settings > Keyboard > Keyboard Shortcuts > Screenshots.")
+                .padding(.horizontal, 12)
             SettingsGroup {
                 Button("Restore Defaults") { settings.resetShortcuts() }
             }
@@ -280,9 +278,7 @@ struct EditorSettingsPane: View {
                         }
                     }
                 }
-                Text("Hold Space to pan, ⌘ and scroll or pinch to zoom, Shift to constrain, 1 to 9 for spotlight darkness.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                SettingsNote("Hold Space to pan, ⌘ and scroll or pinch to zoom, Shift to constrain, 1 to 9 for spotlight darkness.")
             }
         }
     }
